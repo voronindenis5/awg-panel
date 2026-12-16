@@ -748,13 +748,13 @@ PAGE = """<!doctype html><html lang=ru><head><meta charset=utf-8>
 <title>AWG панель</title><style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#0b1220,#111c33);min-height:100vh;margin:0;padding:18px;color:#dbe4f3}
-.wrap{max-width:1160px;margin:0 auto}
+.wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,auto);justify-content:center}
 h1{font-size:22px;margin:4px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade8088;animation:pulse 2s ease-in-out infinite}
 .sum{font-size:12.5px;font-weight:600;color:#86efac;background:#10331f99;border:1px solid #22c55e66;border-radius:999px;padding:3px 12px}
 .upd{font-size:12px;color:#64748b}
 .sub{color:#7d8db1;font-size:13px;margin-bottom:14px}
-.card{background:#141f38cc;border:1px solid #223252;border-radius:14px;padding:14px 16px;box-shadow:0 4px 18px #0005}
+.card{background:#141f38cc;border:1px solid #223252;border-radius:14px;padding:14px 16px;box-shadow:0 4px 18px #0005;overflow-x:auto}
 .stats{display:grid;grid-template-columns:2fr 2fr 1.4fr;gap:14px;margin-bottom:14px}
 .stat{background:#141f38cc;border:1px solid #223252;border-radius:14px;padding:12px 16px;box-shadow:0 4px 18px #0005}
 .stat .k{font-size:11.5px;color:#8fa2c8;text-transform:uppercase;letter-spacing:.4px}
@@ -768,7 +768,7 @@ button,.btn{padding:8px 14px;border-radius:9px;border:1px solid #2a3b60;backgrou
 button:hover,.btn:hover{background:#22365f}
 .add{background:#2563eb;border-color:#2563eb;font-weight:600}
 .add:hover{background:#1d4ed8}
-table{width:100%;border-collapse:collapse}
+table{width:100%;width:max-content;max-width:100%;border-collapse:collapse}
 td,th{padding:9px 8px;border-bottom:1px solid #1c2b4d;text-align:left;font-size:13.5px;white-space:nowrap}
 th{color:#8fa2c8;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
 .badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent;transition:color .3s,background .3s}
@@ -793,7 +793,7 @@ tr.act .eq i{background:#4ade80;box-shadow:0 0 6px #4ade8099;animation:eq var(--
 .pill:hover{background:#22365f;border-color:#3b82f6}
 .pill.d{background:#3a1420;border-color:#5f1f2e;color:#f87171}
 .pill.d:hover{background:#571c2b}
-.hint{font-size:12px;color:#64748b;margin-top:10px;line-height:1.5}
+.hint{font-size:12px;color:#64748b;margin-top:10px;line-height:1.5;contain:inline-size}
 .toast{position:fixed;right:18px;bottom:18px;max-width:340px;padding:11px 16px;border-radius:10px;font-size:13.5px;background:#182848;border:1px solid #2a3b60;color:#e2e8f0;box-shadow:0 8px 24px #0008;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
 .toast.err{background:#3a1420;border-color:#7f1d1d;color:#fca5a5}
@@ -830,21 +830,22 @@ __ROWS__
 Учёт трафика за месяц ведётся с даты, указанной в правой плашке: счётчики WireGuard и сетевой карты хранят только накопленный итог, истории за прошлые месяцы нет.</div>
 </div>
 <script>
+var BASE=location.protocol+'//'+location.host;
 function flt(){var q=document.getElementById('q').value.toLowerCase();var rows=document.querySelectorAll('#t tbody tr');rows.forEach(function(r){r.style.display=r.getAttribute('data-n').indexOf(q)>-1?'':'none'})}
-function cp(n){fetch('/conf/'+n).then(r=>r.text()).then(t=>{navigator.clipboard.writeText(t).then(()=>{alert('Конфиг '+n+' скопирован в буфер обмена')})})}
+function cp(n){fetch(BASE+'/conf/'+n).then(r=>r.text()).then(t=>{navigator.clipboard.writeText(t).then(()=>{alert('Конфиг '+n+' скопирован в буфер обмена')})})}
 function rn(n){var v=prompt('Новое имя для '+n+':',n);if(!v){return}v=v.trim();if(v===n){return}api('/rename',{old:n,new:v},'Клиент «'+n+'» переименован в «'+v+'»')}
 function tg(n,s){api('/toggle',{name:n,state:s},s==='on'?'Пир «'+n+'» включён':'Пир «'+n+'» выключен')}
 var BUSY=false,tt;
 function toast(msg,err){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');clearTimeout(tt);tt=setTimeout(function(){t.className='toast'},3400)}
-function refreshTable(){return fetch('/',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var nb=new DOMParser().parseFromString(h,'text/html').querySelector('#t tbody'),ob=document.querySelector('#t tbody');if(nb&&ob){ob.innerHTML=nb.innerHTML;flt()}})}
-function api(path,params,okMsg){if(BUSY){return}BUSY=true;return fetch(path+'?json=1',{method:'POST',body:new URLSearchParams(params),headers:{'X-Awg-Panel':'1'}}).then(function(r){return r.json()}).then(function(d){BUSY=false;toast(d.ok?okMsg:d.msg,!d.ok);if(d.ok){refreshTable();setTimeout(poll,800)}}).catch(function(){BUSY=false;toast('Нет связи с панелью',true)})}
+function refreshTable(){return fetch(BASE+'/',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var nb=new DOMParser().parseFromString(h,'text/html').querySelector('#t tbody'),ob=document.querySelector('#t tbody');if(nb&&ob){ob.innerHTML=nb.innerHTML;flt()}})}
+function api(path,params,okMsg){if(BUSY){return}BUSY=true;return fetch(BASE+path+'?json=1',{method:'POST',body:new URLSearchParams(params),headers:{'X-Awg-Panel':'1'}}).then(function(r){return r.json()}).then(function(d){BUSY=false;toast(d.ok?okMsg:d.msg,!d.ok);if(d.ok){refreshTable();setTimeout(poll,800)}}).catch(function(){BUSY=false;toast('Нет связи с панелью',true)})}
 function addForm(f){var n=f.elements['name'].value.trim();if(!n){return false}f.elements['name'].value='';api('/add',{name:n},'Клиент «'+n+'» добавлен');return false}
 function delForm(f){var n=f.elements['name'].value;if(!confirm('Удалить '+n+'? Его конфиг перестанет работать.')){return false}api('/del',{name:n},'Клиент «'+n+'» удалён');return false}
 function fmt(b){b=Number(b)||0;var u=['B','KB','MB','GB','TB'],i=0;while(b>=1024&&i<u.length-1){b/=1024;i++}return (i?b.toFixed(1):Math.round(b))+' '+u[i]}
 function nowTxt(){var d=new Date(),p=function(x){return (x<10?'0':'')+x};return 'обновлено '+p(d.getDate())+'.'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
 function cell(tr,q,v){var e=tr.querySelector(q);if(e){e.textContent=v}}
 function setRate(tr,q,v){var e=tr.querySelector(q);if(!e){return}e.textContent=v>=50?'+'+fmt(v)+'/с':'—';e.classList.toggle('zero',v<50)}
-function traffic(){fetch('/api/traffic',{cache:'no-store'}).then(function(r){return r.json()}).then(function(t){
+function traffic(){fetch(BASE+'/api/traffic',{cache:'no-store'}).then(function(r){return r.json()}).then(function(t){
 var g=function(i){return document.getElementById(i)};
 g('t_month').textContent=t.month;
 g('t_since').textContent=t.since?'учёт с '+t.since:'учёт начнётся через минуту';
@@ -854,7 +855,7 @@ g('t_vpn').textContent=fmt(t.vpn[0]+t.vpn[1]);
 g('t_vpn_d').textContent='принято '+fmt(t.vpn[0])+' · отправлено '+fmt(t.vpn[1]);
 }).catch(function(){})}
 var NAMES='';
-function poll(){fetch('/api/status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+function poll(){fetch(BASE+'/api/status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
 var names=[],on=0,act=0;
 d.forEach(function(c){
 names.push(c.name.toLowerCase());if(c.online){on++}if(c.active){act++}
