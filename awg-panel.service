@@ -1,0 +1,16 @@
+[Unit]
+Description=awg-panel: web panel for WireGuard / AmneziaWG clients
+Documentation=https://github.com/voronindenis5/awg-panel
+# docker.service: a tunnel that runs in a container is up before the panel starts.
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/awg-panel/awg_panel.py
+# The panel waits for the tunnel this way: until the tunnel's address exists,
+# the panel cannot bind it and is started again.
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

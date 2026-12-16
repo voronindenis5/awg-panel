@@ -1,0 +1,60 @@
+{
+  // Address and port to listen on. Leave the address null and the panel binds the
+  // tunnel's own address: the [Interface] Address of the tunnel config, or the
+  // address of the running interface. The panel is then reachable only through
+  // the VPN. Use ["0.0.0.0", 51821] to listen on every address instead, and
+  // never expose that port to the internet.
+  "listen": [null, 51821],
+
+  // Extra `Host` request headers to accept, for example a DNS name of the server.
+  // "allowed_hosts": ["wg.example.com:51821"],
+
+  // Panel logins, one `login:password hash` per line, made with
+  // `python3 awg_panel.py hash`. Relative paths are relative to this file.
+  "auth_file": "htpasswd",
+
+  // Where the monthly traffic counters are kept.
+  "state_dir": ".",
+
+  // Server's network interface shown in the "Server" tile:
+  // null = the interface of the default route, "" = do not count it.
+  "uplink": null,
+
+  "tunnel": {
+    // Docker container the tunnel runs in: wg commands are run inside it with
+    // `docker exec`. null for a tunnel that runs on the host.
+    "container": null,
+
+    // WireGuard interface name.
+    "interface": "wg0",
+
+    // The tunnel config the panel edits, as seen by the panel.
+    "config_path": "/etc/wireguard/wg0.conf",
+
+    // The same file as seen inside the tunnel container
+    // (required when "container" is set).
+    "config_in_container": "/config/wg0.conf"
+  },
+
+  "clients": {
+    // Client list, created by the panel. See "Client inventory" in the README.
+    "inventory": "clients.tsv",
+
+    // host:port the clients connect to, as written into their configs.
+    "endpoint": "vpn.example.com:51820",
+
+    // DNS servers written into client configs.
+    "dns": ["1.1.1.1", "1.0.0.1"],
+
+    // Addresses routed through the tunnel, as written into client configs.
+    "allowed_ips": ["0.0.0.0/0"],
+
+    // Network the clients' IPv4 addresses come from (a /24).
+    // null = the network of the tunnel's own address.
+    "ipv4_network": null,
+
+    // Also give clients an IPv6 address from this /64.
+    // null = IPv4-only client configs.
+    "ipv6_prefix": null
+  }
+}

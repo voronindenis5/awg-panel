@@ -1,0 +1,26 @@
+# awg-panel: web panel for WireGuard / AmneziaWG clients.
+#
+#   mkdir -p data && cp config.example.json data/config.json   # then edit data/config.json
+#   docker compose build
+#   docker compose run --rm awg-panel python awg_panel.py hash  # prints a line for data/htpasswd
+#   docker compose up -d
+services:
+  awg-panel:
+    build: .
+    image: awg-panel:latest
+    container_name: awg-panel
+    restart: unless-stopped
+    # The panel binds the tunnel's own address, so it is reachable only through
+    # the VPN; host networking also shows it the server's NIC counters. A bridge
+    # network would need "listen": ["0.0.0.0", 51821] and "uplink": "" instead.
+    network_mode: host
+    environment:
+      TZ: UTC              # month boundaries of the traffic counter follow this zone
+    volumes:
+      - ./data:/data                                # config.json, htpasswd, clients.tsv, counters
+      - /etc/wireguard:/etc/wireguard               # the tunnel config the panel edits
+      # Only for a tunnel that runs in a container (tunnel.container): lets the
+      # panel run `wg` inside it. Remove this line for a host-kernel tunnel and
+      # add instead:
+      #   cap_add: [NET_ADMIN]
+      - /var/run/docker.sock:/var/run/docker.sock

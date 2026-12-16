@@ -1,0 +1,16 @@
+# Local settings and secrets
+config.json
+htpasswd
+data/
+
+# Tunnel data the panel works with
+clients.tsv
+wg0*.conf
+*.key
+
+# Monthly traffic counters
+traffic-*.json
+
+# Python
+__pycache__/
+*.pyc

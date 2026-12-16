@@ -1,0 +1,2 @@
+# The program, the Dockerfile and the service unit are used on Linux: keep LF.
+* text=auto eol=lf

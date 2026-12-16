@@ -1,0 +1,3 @@
+# Only the program goes into the image.
+*
+!awg_panel.py
