@@ -56,6 +56,11 @@ MAX_BODY = 65536
 GB = 1024 ** 3
 MONTH_NAMES = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль',
                'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+# Highlight colours of the clients that transfer data right now, so that they are told
+# apart at a glance; each such client gets its own colour. RGB triplets for CSS rgb().
+PALETTE = ['74 222 128', '56 189 248', '244 114 182', '251 146 60', '167 139 250',
+           '232 121 249', '45 212 191', '248 113 113', '190 242 100', '96 165 250',
+           '253 186 116', '110 231 183']
 
 
 class Settings:
@@ -779,7 +784,7 @@ th{color:#8fa2c8;font-weight:600;font-size:12px;text-transform:uppercase;letter-
 .stbox{display:flex;align-items:center;gap:12px}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:13px;width:20px}
 .eq i{display:block;width:3px;height:25%;border-radius:2px;background:#33456b;transition:background .3s}
-tr.act .eq i{background:#4ade80;box-shadow:0 0 6px #4ade8099;animation:eq var(--sp,1s) ease-in-out infinite}
+tr.act .eq i{background:rgb(var(--c,74 222 128));box-shadow:0 0 6px rgb(var(--c,74 222 128) / .6);animation:eq var(--sp,1s) ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:-.3s}
 .eq i:nth-child(3){animation-delay:-.6s}
 .eq i:nth-child(4){animation-delay:-.15s}
@@ -798,9 +803,10 @@ tr.act .eq i{background:#4ade80;box-shadow:0 0 6px #4ade8099;animation:eq var(--
 .toast.show{opacity:1;transform:none}
 .toast.err{background:#3a1420;border-color:#7f1d1d;color:#fca5a5}
 tr:hover td{background:#1a2a4d66}
-tr.act td:first-child{box-shadow:inset 3px 0 0 #4ade80}
-tr.act td b{color:#bef264}
-tr.act .hs{color:#4ade80}
+tr.act td:first-child{box-shadow:inset 3px 0 0 rgb(var(--c,74 222 128))}
+tr.act td b{color:rgb(var(--c,74 222 128))}
+tr.act .hs{color:rgb(var(--c,74 222 128))}
+tr.act .rate:not(.zero){color:rgb(var(--c,74 222 128))}
 tr.dis td{opacity:.5}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
@@ -826,18 +832,21 @@ tr.dis td{opacity:.5}
 __ROWS__
 </tbody></table>
 <div class=hint>конфиг = скачать .conf · QR — сканировать из AmneziaVPN · копир — в буфер обмена · ✎ переименовать · ⏻ вкл/выкл пир · 🗑 удалить (с подтверждением).<br>
-Полоски рядом со статусом бегут и строка подсвечена зелёным, когда клиент прямо сейчас передаёт данные; под счётчиками — текущая скорость (+X/с).<br>
+Полоски рядом со статусом бегут и строка подсвечена своим цветом (у каждого активного клиента свой), когда клиент прямо сейчас передаёт данные; под счётчиками — текущая скорость (+X/с).<br>
 Учёт трафика за месяц ведётся с даты, указанной в правой плашке: счётчики WireGuard и сетевой карты хранят только накопленный итог, истории за прошлые месяцы нет.</div>
 </div>
 <script>
 var BASE=location.protocol+'//'+location.host;
+var PALETTE=__PALETTE__,OWN={},PREV=[];
+function colors(list){list.sort();var used={},n=PALETTE.length,k=0;list.forEach(function(x){if(PREV.indexOf(x)<0){delete OWN[x]}});list.forEach(function(x){var i=OWN[x];if(i!=null&&!used[i]){used[i]=1}});list.forEach(function(x){if(OWN[x]==null){while(used[k%n]&&k<2*n){k++}OWN[x]=k%n;used[k%n]=1;k++}});PREV=list}
+function paint(){document.querySelectorAll('#t tbody tr.act').forEach(function(tr){var i=OWN[tr.getAttribute('data-n')];if(i!=null){tr.style.setProperty('--c',PALETTE[i])}})}
 function flt(){var q=document.getElementById('q').value.toLowerCase();var rows=document.querySelectorAll('#t tbody tr');rows.forEach(function(r){r.style.display=r.getAttribute('data-n').indexOf(q)>-1?'':'none'})}
 function cp(n){fetch(BASE+'/conf/'+n).then(r=>r.text()).then(t=>{navigator.clipboard.writeText(t).then(()=>{alert('Конфиг '+n+' скопирован в буфер обмена')})})}
 function rn(n){var v=prompt('Новое имя для '+n+':',n);if(!v){return}v=v.trim();if(v===n){return}api('/rename',{old:n,new:v},'Клиент «'+n+'» переименован в «'+v+'»')}
 function tg(n,s){api('/toggle',{name:n,state:s},s==='on'?'Пир «'+n+'» включён':'Пир «'+n+'» выключен')}
 var BUSY=false,tt;
 function toast(msg,err){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');clearTimeout(tt);tt=setTimeout(function(){t.className='toast'},3400)}
-function refreshTable(){return fetch(BASE+'/',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var nb=new DOMParser().parseFromString(h,'text/html').querySelector('#t tbody'),ob=document.querySelector('#t tbody');if(nb&&ob){ob.innerHTML=nb.innerHTML;flt()}})}
+function refreshTable(){return fetch(BASE+'/',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var nb=new DOMParser().parseFromString(h,'text/html').querySelector('#t tbody'),ob=document.querySelector('#t tbody');if(nb&&ob){ob.innerHTML=nb.innerHTML;flt();paint()}})}
 function api(path,params,okMsg){if(BUSY){return}BUSY=true;return fetch(BASE+path+'?json=1',{method:'POST',body:new URLSearchParams(params),headers:{'X-Awg-Panel':'1'}}).then(function(r){return r.json()}).then(function(d){BUSY=false;toast(d.ok?okMsg:d.msg,!d.ok);if(d.ok){refreshTable();setTimeout(poll,800)}}).catch(function(){BUSY=false;toast('Нет связи с панелью',true)})}
 function addForm(f){var n=f.elements['name'].value.trim();if(!n){return false}f.elements['name'].value='';api('/add',{name:n},'Клиент «'+n+'» добавлен');return false}
 function delForm(f){var n=f.elements['name'].value;if(!confirm('Удалить '+n+'? Его конфиг перестанет работать.')){return false}api('/del',{name:n},'Клиент «'+n+'» удалён');return false}
@@ -856,12 +865,14 @@ g('t_vpn_d').textContent='принято '+fmt(t.vpn[0])+' · отправлен
 }).catch(function(){})}
 var NAMES='';
 function poll(){fetch(BASE+'/api/status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-var names=[],on=0,act=0;
+var names=[],on=0,act=0,live=[];
+d.forEach(function(c){names.push(c.name.toLowerCase());if(c.online){on++}if(c.active){act++;live.push(c.name.toLowerCase())}});
+colors(live);
 d.forEach(function(c){
-names.push(c.name.toLowerCase());if(c.online){on++}if(c.active){act++}
 var tr=document.querySelector('#t tbody tr[data-n="'+c.name.toLowerCase()+'"]');
 if(!tr){refreshTable();return}
 tr.classList.toggle('act',c.active);tr.classList.toggle('dis',!c.enabled);
+if(c.active){tr.style.setProperty('--c',PALETTE[OWN[c.name.toLowerCase()]])}
 var b=tr.querySelector('.badge');
 if(b){if(!c.enabled){b.className='badge dis';b.textContent='⏸ выкл'}else if(c.online){b.className=c.active?'badge on':'badge idle';b.textContent='● онлайн'}else{b.className='badge off';b.textContent='○ офлайн'}}
 var eq=tr.querySelector('.eq');
@@ -881,7 +892,7 @@ setInterval(traffic,15000);traffic();
 
 
 def render_page():
-    rows_html = []
+    rows_html, slot = [], 0
     for c in client_rows():
         n = html.escape(c['name'])
         if not c['enabled']:
@@ -894,6 +905,10 @@ def render_page():
             st = '<span class="badge off">○ офлайн</span>'
         cls = ' '.join(x for x in (('act' if c['active'] else ''), ('' if c['enabled'] else 'dis')) if x)
         sp = max(0.45, 1.3 - 0.22 * c['level']) if c['active'] else 1.2
+        style = '--sp:%.2fs' % sp
+        if c['active']:                      # the same first colours the page script hands out
+            style += ';--c:' + PALETTE[slot % len(PALETTE)]
+            slot += 1
         rx_cls = 'num rx big' if c['rx'] >= GB else 'num rx'
         tx_cls = 'num tx big' if c['tx'] >= GB else 'num tx'
         rin_cls = 'rate rin' + ('' if c['rin'] >= 50 else ' zero')
@@ -906,9 +921,9 @@ def render_page():
                      f"<a class=pill href='/qr/{n}.png'>QR</a>"
                      f"<button class=pill onclick=\"cp('{n}')\">копир</button>")
         rows_html.append(
-            f"<tr data-n='{n.lower()}' class='{cls}'>"
+            f"<tr data-n='{n.lower()}' class='{cls}' style='{style}'>"
             f"<td><b>{n}</b></td><td>{c['ip']}</td>"
-            f"<td><div class=stbox>{st}<span class=eq style=\"--sp:{sp:.2f}s\">"
+            f"<td><div class=stbox>{st}<span class=eq>"
             f"<i></i><i></i><i></i><i></i></span></div></td>"
             f"<td class=hs>{c['hs']}</td>"
             f"<td class=hide-m><span class='{rx_cls}'>{human(c['rx'])}</span>"
@@ -921,7 +936,7 @@ def render_page():
             f"<span class=d><form method=post action=/del onsubmit=\"return delForm(this)\">"
             f"<input type=hidden name=name value='{n}'><button class='pill d'>🗑</button></form></div>"
             f"</div></td></tr>")
-    page = PAGE
+    page = PAGE.replace('__PALETTE__', json.dumps(PALETTE))
     for key, val in traffic_tiles().items():
         page = page.replace(key, val)
     return (page.replace('__ROWS__', '\n'.join(rows_html)).replace('__NOW__', time.strftime('%d.%m %H:%M'))

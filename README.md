@@ -5,12 +5,16 @@
 A single-file web panel for [WireGuard](https://www.wireguard.com/) / [AmneziaWG](https://docs.amnezia.org/documentation/amnezia-wg/) clients: add, rename, enable, disable and delete them while the tunnel keeps running.
 
 - **Clients**: add, rename, enable, disable, delete. The other clients keep their sessions.
-- **Status**: online or offline, last handshake, received and sent, current speed.
+- **Status**: online or offline, last handshake, received and sent, current speed. A client that transfers data right now is highlighted in its own colour.
 - **Configs**: download a `.conf`, show a QR code for the AmneziaVPN app, copy to the clipboard.
 - **Monthly traffic**: the server's network interface and the VPN clients.
 - **Runs anywhere**: systemd or Docker. Python 3.8+, standard library only, no database.
 
 The interface is in Russian.
+
+![awg-panel: clients with status, speeds and monthly traffic](docs/screenshot.png)
+
+*The clients on the screenshot are invented.*
 
 ## How it works
 

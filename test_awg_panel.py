@@ -9,6 +9,7 @@ import io
 import ipaddress
 import json
 import os
+import re
 import socket
 import threading
 import time
@@ -484,6 +485,23 @@ class TestStatus(PanelTestCase):
         self.assertTrue(rows['tv']['online'])
         self.assertEqual((rows['tv']['rx'], rows['tv']['tx']), (300, 700))
         self.assertEqual(rows['tv']['hs'], '0 сек')
+
+    def test_active_clients_get_different_colours(self):
+        self.store[INV] += 'carol\t10.8.0.4\t\tCCCC\tcarolpriv\tcarolpsk\n'
+        now = int(time.time())
+        self.set_counters(0, 0, (TV_PUB, now, 100, 100), ('CCCC', now, 100, 100))
+        m.client_rows()                                    # first poll: the starting point
+        for pub in (TV_PUB, 'CCCC'):
+            m.LAST[pub]['t'] -= 10                         # pretend it was 10 s ago
+        self.set_counters(0, 0, (TV_PUB, now, 5100, 5100), ('CCCC', now, 5100, 5100))
+        m.S.listen = ('10.8.0.1', 51821)
+        page = m.render_page()                             # the render is the second poll
+        self.assertEqual(page.count("class='act'"), 2)
+        self.assertEqual(re.findall(r"--c:([0-9 ]+)'", page), m.PALETTE[:2])   # one colour each, in a row
+        self.assertEqual(page.count('--c:'), 2)
+        self.assertIn('var PALETTE=' + json.dumps(m.PALETTE), page)
+        self.assertEqual(len(set(m.PALETTE)), len(m.PALETTE))
+        self.assertTrue(all(len(c.split()) == 3 for c in m.PALETTE))
 
     def test_rates_need_two_polls_and_flags_active_traffic(self):
         self.set_counters(0, 0, (TV_PUB, int(time.time()), 100, 100))
