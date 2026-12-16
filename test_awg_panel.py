@@ -434,6 +434,13 @@ class TestPeers(PanelTestCase):
         self.assertIn("tg('tv','off')", page)
         self.assertIn("value='tv'", page)
 
+    def test_page_does_not_use_the_clipboard(self):
+        # The panel is reached over plain HTTP, where the browser gives a page no clipboard API.
+        m.S.listen = ('10.8.0.1', 51821)
+        page = m.render_page()
+        self.assertNotIn('clipboard', page)
+        self.assertNotIn('копир', page)
+
 
 class TestRollback(PanelTestCase):
     def setUp(self):

@@ -6,7 +6,7 @@ A single-file web panel for [WireGuard](https://www.wireguard.com/) / [AmneziaWG
 
 - **Clients**: add, rename, enable, disable, delete. The other clients keep their sessions.
 - **Status**: online or offline, last handshake, received and sent, current speed. A client that transfers data right now is highlighted in its own colour.
-- **Configs**: download a `.conf`, show a QR code for the AmneziaVPN app, copy to the clipboard.
+- **Configs**: download a `.conf`, show a QR code for the AmneziaVPN app.
 - **Monthly traffic**: the server's network interface and the VPN clients.
 - **Runs anywhere**: systemd or Docker. Python 3.8+, standard library only, no database.
 
@@ -141,7 +141,7 @@ laptop	10.8.0.2		<public key>	<private key>	<preshared key>
 tv	10.8.0.3		<public key>
 ```
 
-The second line is a client listed by hand. The panel writes the file for the clients it adds. To show clients that were created before the panel, add a line for each of them: the `name`, the `IPv4`, an empty IPv6 field and the **public key** from the tunnel config are enough to see, rename, enable, disable and delete the client. The private key and the preshared key are only needed to build its config, so without them the panel hides the config, QR and copy buttons of that client.
+The second line is a client listed by hand. The panel writes the file for the clients it adds. To show clients that were created before the panel, add a line for each of them: the `name`, the `IPv4`, an empty IPv6 field and the **public key** from the tunnel config are enough to see, rename, enable, disable and delete the client. The private key and the preshared key are only needed to build its config, so without them the panel hides the config and QR buttons of that client.
 
 ## Panel users
 

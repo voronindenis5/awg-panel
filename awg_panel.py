@@ -831,7 +831,7 @@ tr.dis td{opacity:.5}
 <tbody>
 __ROWS__
 </tbody></table>
-<div class=hint>конфиг = скачать .conf · QR — сканировать из AmneziaVPN · копир — в буфер обмена · ✎ переименовать · ⏻ вкл/выкл пир · 🗑 удалить (с подтверждением).<br>
+<div class=hint>конфиг = скачать .conf · QR — сканировать из AmneziaVPN · ✎ переименовать · ⏻ вкл/выкл пир · 🗑 удалить (с подтверждением).<br>
 Полоски рядом со статусом бегут и строка подсвечена своим цветом (у каждого активного клиента свой), когда клиент прямо сейчас передаёт данные; под счётчиками — текущая скорость (+X/с).<br>
 Учёт трафика за месяц ведётся с даты, указанной в правой плашке: счётчики WireGuard и сетевой карты хранят только накопленный итог, истории за прошлые месяцы нет.</div>
 </div>
@@ -841,7 +841,6 @@ var PALETTE=__PALETTE__,OWN={},PREV=[];
 function colors(list){list.sort();var used={},n=PALETTE.length,k=0;list.forEach(function(x){if(PREV.indexOf(x)<0){delete OWN[x]}});list.forEach(function(x){var i=OWN[x];if(i!=null&&!used[i]){used[i]=1}});list.forEach(function(x){if(OWN[x]==null){while(used[k%n]&&k<2*n){k++}OWN[x]=k%n;used[k%n]=1;k++}});PREV=list}
 function paint(){document.querySelectorAll('#t tbody tr.act').forEach(function(tr){var i=OWN[tr.getAttribute('data-n')];if(i!=null){tr.style.setProperty('--c',PALETTE[i])}})}
 function flt(){var q=document.getElementById('q').value.toLowerCase();var rows=document.querySelectorAll('#t tbody tr');rows.forEach(function(r){r.style.display=r.getAttribute('data-n').indexOf(q)>-1?'':'none'})}
-function cp(n){fetch(BASE+'/conf/'+n).then(r=>r.text()).then(t=>{navigator.clipboard.writeText(t).then(()=>{alert('Конфиг '+n+' скопирован в буфер обмена')})})}
 function rn(n){var v=prompt('Новое имя для '+n+':',n);if(!v){return}v=v.trim();if(v===n){return}api('/rename',{old:n,new:v},'Клиент «'+n+'» переименован в «'+v+'»')}
 function tg(n,s){api('/toggle',{name:n,state:s},s==='on'?'Пир «'+n+'» включён':'Пир «'+n+'» выключен')}
 var BUSY=false,tt;
@@ -918,8 +917,7 @@ def render_page():
         links = ''
         if c['cfg']:
             links = (f"<a class=pill href='/conf/{n}'>конфиг</a>"
-                     f"<a class=pill href='/qr/{n}.png'>QR</a>"
-                     f"<button class=pill onclick=\"cp('{n}')\">копир</button>")
+                     f"<a class=pill href='/qr/{n}.png'>QR</a>")
         rows_html.append(
             f"<tr data-n='{n.lower()}' class='{cls}' style='{style}'>"
             f"<td><b>{n}</b></td><td>{c['ip']}</td>"
