@@ -23,7 +23,7 @@ REAL_SUBPROCESS = m.subprocess
 
 WG0, INV = 'wg0.conf', 'clients.tsv'
 NIC = '/sys/class/net/test0/statistics/'
-# "tv" mimics a short real client name; the keys contain it to catch accidental key edits.
+# "tv" stands for a short client name; the keys contain it to catch accidental key edits.
 TV_PUB = 'BBBBtv'
 SAMPLE = """[Interface]
 PrivateKey = serverkey
