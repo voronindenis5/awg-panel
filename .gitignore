@@ -1,7 +1,8 @@
 # Local settings and secrets
 config.json
 htpasswd
-data/
+# The panel's data directory, at the root of the repository only: android/ has a Kotlin package named data/
+/data/
 
 # Tunnel data the panel works with
 clients.tsv
