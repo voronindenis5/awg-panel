@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain HTTP is off for everything except the panel's own tunnel address: the panel has no
+     TLS of its own, the tunnel already encrypts the traffic, and the panel is not to be
+     opened to the Internet.
+
+     Another tunnel address? Add its host here and to CLEARTEXT_HOSTS in app/build.gradle.kts.
+     127.0.0.1 (the demo server over adb reverse) lives in the debug copy of this file only:
+     src/debug/res/xml/network_security_config.xml. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.8.0.1</domain>
+    </domain-config>
+</network-security-config>

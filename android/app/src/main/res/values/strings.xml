@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AWG панель</string>
+
+    <string name="cancel">Отмена</string>
+    <string name="retry">Повторить</string>
+    <string name="back">Назад</string>
+    <string name="settings">Настройки</string>
+
+    <!-- Clients list -->
+    <string name="clients_refresh">Обновить</string>
+    <string name="clients_summary_fmt">%1$d онлайн · %2$d с трафиком</string>
+    <string name="clients_updated_fmt">обновлено %1$s</string>
+    <string name="clients_empty">Клиентов пока нет. Нажмите «+», чтобы добавить первого.</string>
+    <string name="clients_vpn_required">Подключитесь к VPN и откройте приложение ещё раз</string>
+    <string name="clients_error_default">Нет связи с панелью</string>
+    <string name="clients_open_settings">Открыть настройки</string>
+
+    <string name="tile_server">Сервер · за месяц</string>
+    <string name="tile_vpn">VPN-клиенты · за месяц</string>
+    <string name="tile_period">Период</string>
+    <string name="tile_rx_tx_fmt">принято %1$s · отправлено %2$s</string>
+    <string name="tile_since_fmt">учёт с %1$s</string>
+    <string name="tile_since_pending">учёт начнётся через минуту</string>
+    <!-- The same, folded up into one line -->
+    <string name="stats_title">Трафик за месяц</string>
+    <string name="stats_title_fmt">Трафик за %1$s</string>
+    <string name="stats_summary_server_fmt">сервер %1$s</string>
+    <string name="stats_summary_vpn_fmt">VPN-клиенты %1$s</string>
+    <string name="stats_summary_pending">ещё нет данных</string>
+    <string name="stats_collapse">Свернуть статистику</string>
+    <string name="stats_expand">Развернуть статистику</string>
+    <string name="stats_state_collapsed">свёрнуто</string>
+    <string name="stats_state_expanded">развёрнуто</string>
+
+    <string name="status_online">онлайн</string>
+    <string name="status_offline">офлайн</string>
+    <string name="status_disabled">выкл</string>
+    <string name="handshake_fmt">рукопожатие: %1$s</string>
+    <string name="received_fmt">↓ %1$s</string>
+    <string name="sent_fmt">↑ %1$s</string>
+
+    <!-- Actions on a client -->
+    <string name="client_actions">Действия с клиентом</string>
+    <string name="add_client">Добавить клиента</string>
+    <string name="add_title">Новый клиент</string>
+    <string name="add_confirm">Добавить</string>
+    <string name="rename_title_fmt">Переименовать «%1$s»</string>
+    <string name="rename_confirm">Переименовать</string>
+    <string name="delete_title_fmt">Удалить «%1$s»?</string>
+    <string name="delete_warning">Конфиг этого клиента перестанет работать.</string>
+    <string name="delete_confirm">Удалить</string>
+    <string name="name_label">Имя клиента</string>
+    <string name="name_hint">латиница, цифры, _ и -, до 32 символов</string>
+    <string name="name_empty">Введите имя</string>
+    <!-- The same words the panel uses when it refuses a name. -->
+    <string name="name_invalid">недопустимое имя: латиница, цифры, _ и -</string>
+    <string name="name_taken">клиент уже существует</string>
+    <string name="action_config">Конфиг и QR</string>
+    <string name="action_rename">Переименовать…</string>
+    <string name="action_enable">Включить</string>
+    <string name="action_disable">Выключить</string>
+    <string name="action_delete">Удалить…</string>
+
+    <!-- Config -->
+    <string name="config_title_fmt">Конфиг · %1$s</string>
+    <string name="config_intro">В конфиге приватный ключ этого клиента. Передавайте его только на то устройство, которое будет подключаться.</string>
+    <string name="config_qr_hint">Отсканируйте код в AmneziaVPN на нужном устройстве. Если другой способ не сработал, этот работает всегда.</string>
+    <string name="config_qr_cd">QR-код конфига этого клиента</string>
+    <string name="config_qr_too_large">Конфиг не помещается в QR-код: передайте его другим способом.</string>
+    <string name="config_open_amnezia">Открыть в AmneziaVPN</string>
+    <string name="config_share">Поделиться…</string>
+    <string name="config_file">Через файл…</string>
+    <string name="config_copy">Скопировать</string>
+    <string name="config_copied">Конфиг скопирован в буфер обмена</string>
+    <string name="config_show">Показать текст</string>
+    <string name="config_hide">Скрыть текст</string>
+    <string name="config_not_found">Не удалось получить конфиг: клиент неизвестен или у панели нет его приватного ключа.</string>
+    <string name="config_failed">Не удалось передать конфиг</string>
+    <string name="amnezia_missing">AmneziaVPN не установлен: отсканируйте QR-код или передайте конфиг другим способом</string>
+    <string name="share_title">Импортировать в AmneziaVPN</string>
+    <string name="file_title">Открыть в AmneziaVPN</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="intro_title_first">Прежде чем начать</string>
+    <string name="intro_title">Как это работает</string>
+    <string name="intro_vpn">Приложение работает, только когда телефон подключён к VPN: панель видна только из туннеля, это сделано намеренно.</string>
+    <string name="intro_first_config">Первый конфиг приложение себе не доставит. Получите его через веб-панель на другом устройстве (QR-код) или у того, кто администрирует сервер.</string>
+    <string name="intro_one_vpn">VPN держит AmneziaVPN или WireGuard. Это приложение только управляет клиентами и само VPN не поднимает.</string>
+    <string name="server_label">Адрес панели</string>
+    <string name="server_hint">http://10.8.0.1:51821/</string>
+    <string name="server_cleartext_warn_fmt">Для %1$s обычный HTTP в приложении не разрешён (%2$s). Связь может не установиться: добавьте хост в res/xml/network_security_config.xml и пересоберите приложение.</string>
+    <string name="server_invalid">Не удалось разобрать адрес. Пример: http://10.8.0.1:51821/</string>
+    <string name="login_label">Логин</string>
+    <string name="password_label">Пароль</string>
+    <string name="password_show">Показать</string>
+    <string name="password_hide">Скрыть</string>
+    <string name="check_button">Проверить связь</string>
+    <string name="check_running">Проверяю…</string>
+    <string name="check_ok_fmt">Связь есть: панель отвечает, учёт трафика за %1$s.</string>
+    <string name="save_button">Сохранить</string>
+    <string name="storage_note">Адрес, логин и пароль хранятся зашифрованно и не входят в резервные копии.</string>
+
+    <!-- About -->
+    <string name="about_entry">О приложении и лицензиях</string>
+    <string name="about_title">О приложении</string>
+    <string name="about_version_fmt">Версия %1$s (сборка %2$d)</string>
+    <string name="about_components_title">Открытые компоненты</string>
+    <string name="about_components_note">Приложение собирается из этих открытых компонентов; все они распространяются под Apache License 2.0.</string>
+    <string name="about_license_show">Показать текст лицензии</string>
+    <string name="about_license_hide">Скрыть текст лицензии</string>
+</resources>

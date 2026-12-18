@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AmneziaVPN only accepts a config whose URI path ends in .conf, .cfg or .vpn, and the URI
+     path of a FileProvider link repeats the file path: cacheDir/configs/<name>.conf. -->
+<paths>
+    <cache-path
+        name="configs"
+        path="configs/" />
+</paths>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night colours follow the web panel's stylesheet (awg_panel.py): #0b1220 sky, #141f38 cards. -->
+    <color name="window_background_dark">#0B1220</color>
+    <color name="window_background_light">#F8FAFC</color>
+    <color name="ic_launcher_background">#0B1220</color>
+    <color name="ic_launcher_foreground">#DBE4F3</color>
+</resources>

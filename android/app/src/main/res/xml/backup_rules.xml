@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older follow this file (newer ones follow data_extraction_rules.xml).
+     allowBackup="false" in the manifest already switches the backup off there; this keeps the
+     encrypted preferences out of it even if somebody switches it back on one day. -->
+<full-backup-content>
+    <exclude
+        domain="sharedpref"
+        path="." />
+</full-backup-content>

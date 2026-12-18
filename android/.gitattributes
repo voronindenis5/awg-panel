@@ -1,0 +1,5 @@
+# The root .gitattributes normalises every text file to LF; a Windows batch file needs CRLF
+# and the wrapper scripts must stay exactly as Gradle generated them.
+*.bat text eol=crlf
+gradlew text eol=lf
+*.jar binary

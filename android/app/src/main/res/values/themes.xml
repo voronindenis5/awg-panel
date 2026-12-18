@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No appcompat: the whole interface is Compose. The theme only has to start dark
+         (values-night) or light with the right window background, before Compose draws. -->
+    <style name="Theme.AwgPanel" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background_light</item>
+    </style>
+</resources>

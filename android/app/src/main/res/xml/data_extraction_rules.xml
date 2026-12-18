@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The panel password lives in the (encrypted) preferences. It must not leave the device,
+     neither with a cloud backup nor with a transfer to a new phone. allowBackup="false" in the
+     manifest covers the backup; on Android 12 and newer a device-to-device transfer follows
+     these rules instead. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude
+            domain="sharedpref"
+            path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude
+            domain="sharedpref"
+            path="." />
+    </device-transfer>
+</data-extraction-rules>
